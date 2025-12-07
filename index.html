@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern E-Commerce Store</title>
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ===============================================================
+   GLOBAL COLOR SYSTEM
+   =============================================================== */
+
+:root {
+  --bg: #000000;
+  --bg2: #0a0a0a;
+  --card: #111111;
+  --card2: #171717;
+  --glass: rgba(255,255,255,0.05);
+
+  --text: #ffffff;
+  --text2: #cfcfcf;
+
+  --accent: #10b981;
+  --accent2: #059669;
+
+  --secondary: #3b82f6;
+  --error: #ef4444;
+  --border: #333333;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+
+  --transition: 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbars */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 20px;
+}
+
+/* ===============================================================
+   UTILITY CLASSES
+   =============================================================== */
+
+.hidden { display: none !important; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.btn {
+  padding: 12px 20px;
+  background: var(--accent);
+  color: black;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn:hover {
+  background: var(--accent2);
+  transform: translateY(-2px);
+}
+
+.input {
+  width: 100%;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  color: white;
+  border-radius: var(--radius-sm);
+  margin-top: 6px;
+  transition: var(--transition);
+}
+.input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* ===============================================================
+   HEADER + NAVBAR
+   =============================================================== */
+
+header {
+  background: var(--bg2);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 9000;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.logo:hover {
+  transform: scale(1.05);
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+nav a {
+  font-weight: 600;
+  color: var(--text2);
+  text-decoration: none;
+  transition: var(--transition);
+}
+nav a:hover {
+  color: var(--accent);
+}
+
+.search-box {
+  position: relative;
+}
+.search-box input {
+  padding: 10px 36px 10px 12px;
+  width: 200px;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: white;
+}
+.search-box i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text2);
+}
+
+/* CART ICON */
+.cart-icon {
+  position: relative;
+  cursor: pointer;
+}
+.cart-icon i {
+  font-size: 22px;
+}
+.cart-count {
+  background: var(--accent);
+  color: black;
+  padding: 4px 7px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  position: absolute;
+  top: -8px;
+  right: -10px;
+}
+
+main#app {
+  padding: 40px 20px;
+}
+
+/* ===============================================================
+   PRODUCT GRID / CARDS
+   =============================================================== */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.product-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+.product-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.product-card .info {
+  padding: 18px;
+}
+
+.price-old {
+  text-decoration: line-through;
+  color: gray;
+  font-size: 14px;
+}
+.price-new {
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* SALE BADGE */
+.sale-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--accent);
+  color: black;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* SOLD OUT */
+.sold-out {
+  opacity: 0.4;
+  position: relative;
+}
+.sold-out::after {
+  content: "SOLD OUT";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  color: var(--error);
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* ===============================================================
+   PAGE TITLES
+   =============================================================== */
+.page-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+/* ===============================================================
+   CART MODAL
+   =============================================================== */
+
+#cart-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 20000;
+}
+
+.cart-box {
+  width: 95%;
+  max-width: 520px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  animation: fadeInUp 0.35s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================================================
+   NOTIFICATION SYSTEM
+   =============================================================== */
+
+#notification-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 280px;
+  z-index: 30000;
+}
+
+.notification {
+  padding: 14px;
+  margin-bottom: 10px;
+  background: var(--card);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  animation: slideIn .3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===============================================================
+   AUTO-SAVE INDICATOR
+   =============================================================== */
+
+#autosave-indicator {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: var(--secondary);
+  color: black;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  display: none;
+  z-index: 50000;
+}
+
+/* ===============================================================
+   FOOTER
+   =============================================================== */
+
+footer {
+  padding: 30px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  margin-top: 40px;
+}
+
+footer a {
+  color: var(--secondary);
+  margin: 0 10px;
+  font-size: 22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===============================================================
+     HEADER
+     =============================================================== -->
+<header>
+  <div class="logo" onclick="navigate('home')">THE STORE</div>
+
+  <nav>
+    <a href="#" onclick="navigate('home')">Home</a>
+    <a href="#" onclick="navigate('contact')">Contact</a>
+    <a href="#" onclick="navigate('faq')">FAQ</a>
+    <a href="#" onclick="navigate('admin-login')">Admin</a>
+  </nav>
+
+  <div class="search-box">
+    <input type="text" id="searchBox" placeholder="Search...">
+    <i class="fa fa-search"></i>
+  </div>
+
+  <div class="cart-icon" onclick="toggleCart()">
+    <i class="fa fa-shopping-cart"></i>
+    <div class="cart-count" id="cart-count">0</div>
+  </div>
+</header>
+
+<!-- ===============================================================
+     MAIN APP CONTAINER (SPA)
+     =============================================================== -->
+<main id="app"></main>
+
+<!-- ===============================================================
+     CART MODAL
+     =============================================================== -->
+<div id="cart-modal">
+  <div class="cart-box">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <button class="btn" onclick="navigate('checkout')">Checkout</button>
+    <button class="btn" style="background:var(--error);" onclick="toggleCart()">Close</button>
+  </div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div id="notification-container"></div>
+
+<!-- AUTO SAVE -->
+<div id="autosave-indicator">Auto-saving...</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2024 THE STORE</div>
+  <br>
+  <a href="https://discord.com" target="_blank"><i class="fab fa-discord"></i></a>
+  <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+</footer>
+
+<script>
+console.log("UI Foundation (Part 1/5) Loaded Successfully");
+</script>
+<script>
+console.log("Part 2/5 Loaded — Products + Cart + Data Engine");
+
+/* ===============================================================
+   STORE DATA ENGINE (LOCALSTORAGE)
+   =============================================================== */
+
+let storeData = {
+  products: [],
+  cart: [],
+  orders: [],
+  messages: [],
+  analytics: {
+    revenue: 0,
+    totalOrders: 0,
+    totalItemsSold: 0
+  },
+  paypalClientID: "",
+  chatbotResponses: []
+};
+
+/* Load existing data */
+function loadStoreData() {
+  const saved = localStorage.getItem("STORE_DATA");
+  if (saved) {
+    try {
+      storeData = JSON.parse(saved);
+    } catch (e) {
+      console.error("Failed to load store data:", e);
+    }
+  }
+}
+
+/* Save all data */
+function saveStoreData() {
+  localStorage.setItem("STORE_DATA", JSON.stringify(storeData));
+  showAutoSave();
+}
+
+/* Auto-save every 5 seconds */
+setInterval(saveStoreData, 5000);
+
+loadStoreData();
+
+/* ===============================================================
+   DEFAULT PRODUCTS (only added once)
+   =============================================================== */
+if (!storeData.products || storeData.products.length === 0) {
+  storeData.products = [
+    {
+      id: 1,
+      name: "AirPods Pro",
+      description: "Top-tier wireless earbuds with active noise cancellation, transparency mode, rich bass and spatial audio.",
+      price: 249.99,
+      salePrice: 199.99,
+      topSeller: true,
+      images: [
+        "https://i.imgur.com/mqpJ9us.jpeg"
+      ],
+      sizes: ["Standard"],
+      options: [
+        { name: "Generation", values: ["1", "2"] }
+      ],
+      soldOut: false
+    },
+    {
+      id: 2,
+      name: "Classic Sneakers",
+      description: "Timeless everyday sneakers crafted from premium materials with superior comfort and durability.",
+      price: 89.99,
+      salePrice: 43.00,
+      topSeller: true,
+      images: [
+        "https://i.imgur.com/A8d0Bun.jpeg"
+      ],
+      sizes: ["7", "8", "9", "10", "11"],
+      options: [
+        { name: "Color", values: ["Black", "White"] }
+      ],
+      soldOut: false
+    },
+    {
+      id: 3,
+      name: "Limited Edition Jacket",
+      description: "Premium windproof jacket with soft interior lining, steel zippers, and winter-ready insulation.",
+      price: 189.99,
+      salePrice: 129.99,
+      topSeller: false,
+      images: [
+        "https://i.imgur.com/IeM8FF0.jpeg"
+      ],
+      sizes: ["S", "M", "L", "XL"],
+      options: [
+        { name: "Color", values: ["Green", "Black"] }
+      ],
+      soldOut: false
+    }
+  ];
+  saveStoreData();
+}
+
+/* ===============================================================
+   PRODUCT GRID UI (HOME PAGE)
+   =============================================================== */
+
+function loadHomePage() {
+  let html = `
+    <div class="page-title">Products</div>
+    <div class="product-grid">
+  `;
+
+  storeData.products.forEach(product => {
+    const isSale = product.salePrice && product.salePrice < product.price;
+
+    html += `
+      <div 
+        class="product-card ${product.soldOut ? 'sold-out' : ''}" 
+        onclick="openProduct(${product.id})"
+      >
+        <div style="position:relative;">
+          ${isSale ? `<div class="sale-badge">SALE</div>` : ""}
+          <img src="${product.images[0]}">
+        </div>
+
+        <div class="info">
+          <h3 style="font-size:18px;margin-bottom:6px;">${product.name}</h3>
+          <p style="color:var(--text2);font-size:14px;height:34px;overflow:hidden;">
+            ${product.description}
+          </p>
+
+          <div style="margin-top:10px;">
+            ${
+              isSale 
+              ? `
+                <span class="price-old">£${product.price}</span>
+                <span class="price-new">£${product.salePrice}</span>
+              `
+              : `<span class="price-new">£${product.price}</span>`
+            }
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  html += `</div>`;
+  document.getElementById("app").innerHTML = html;
+}
+
+/* ===============================================================
+   PRODUCT DETAIL PAGE
+   =============================================================== */
+
+function openProduct(id) {
+  const p = storeData.products.find(prod => prod.id === id);
+  if (!p) return notify("Product not found", "error");
+
+  let sizeOptions = p.sizes.map(s => `<option value="${s}">${s}</option>`).join("");
+
+  let optionBlocks = "";
+  p.options.forEach(opt => {
+    optionBlocks += `
+      <div style="margin-top:15px;">
+        <label style="font-size:14px;font-weight:600;">${opt.name}</label>
+        <select id="opt-${opt.name.replace(/\s+/g,'')}" class="input">
+          ${opt.values.map(v => `<option value="${v}">${v}</option>`).join("")}
+        </select>
+      </div>
+    `;
+  });
+
+  document.getElementById("app").innerHTML = `
+    <div style="display:flex;gap:40px;flex-wrap:wrap;">
+
+      <div style="flex:1;min-width:300px;">
+        <img src="${p.images[0]}" 
+             style="width:100%;border-radius:var(--radius);box-shadow:0 0 20px #000;">
+      </div>
+
+      <div style="flex:1;min-width:300px;">
+        <h1 style="font-size:28px;margin-bottom:10px;">${p.name}</h1>
+
+        <p style="color:var(--text2);line-height:1.6;margin-bottom:15px;">
+          ${p.description}
+        </p>
+
+        ${
+          p.salePrice
+            ? `
+                <span class="price-old">£${p.price}</span>
+                <span class="price-new" style="font-size:26px;">£${p.salePrice}</span>
+              `
+            : `<span class="price-new" style="font-size:26px;">£${p.price}</span>`
+        }
+
+        <div style="margin-top:20px;">
+          <label style="font-size:14px;font-weight:600;">Size</label>
+          <select id="productSize" class="input">${sizeOptions}</select>
+        </div>
+
+        ${optionBlocks}
+
+        <div style="margin-top:20px;">
+          <label style="font-size:14px;font-weight:600;">Quantity</label>
+          <input id="productQty" type="number" min="1" value="1" class="input" style="width:120px;">
+        </div>
+
+        <button 
+          onclick="addToCart(${p.id})"
+          class="btn" 
+          style="margin-top:25px;font-size:16px;padding:14px 24px;"
+        >
+          Add to Cart
+        </button>
+      </div>
+
+    </div>
+  `;
+}
+
+/* ===============================================================
+   ADD TO CART
+   =============================================================== */
+
+function addToCart(productId) {
+  const p = storeData.products.find(x => x.id === productId);
+  if (!p) return notify("Product not found", "error");
+  if (p.soldOut) return notify("This item is sold out.", "error");
+
+  let size = document.getElementById("productSize").value;
+  let qty = parseInt(document.getElementById("productQty").value);
+
+  if (qty < 1) qty = 1;
+
+  let opts = {};
+  p.options.forEach(opt => {
+    const key = opt.name.replace(/\s+/g,'');
+    opts[opt.name] = document.getElementById(`opt-${key}`).value;
+  });
+
+  storeData.cart.push({
+    id: Date.now(),
+    productId,
+    name: p.name,
+    price: p.salePrice || p.price,
+    qty,
+    size,
+    options: opts,
+    image: p.images[0]
+  });
+
+  updateCartDisplay();
+  saveStoreData();
+  notify("Added to cart!");
+}
+
+/* ===============================================================
+   CART DISPLAY
+   =============================================================== */
+
+function updateCartDisplay() {
+  const box = document.getElementById("cart-items");
+  const cartCount = document.getElementById("cart-count");
+
+  let html = "";
+  let total = 0;
+
+  storeData.cart.forEach(item => {
+    total += item.price * item.qty;
+
+    html += `
+      <div style="display:flex;gap:12px;margin-bottom:14px;">
+        <img src="${item.image}" style="width:70px;height:70px;border-radius:var(--radius-sm);object-fit:cover;">
+        
+        <div style="flex:1;">
+          <div style="font-weight:700;">${item.name}</div>
+          <div style="color:var(--text2);font-size:14px;">
+            Size: ${item.size}<br>
+            Qty: ${item.qty}<br>
+            £${item.price}
+          </div>
+        </div>
+
+        <button 
+          onclick="removeFromCart(${item.id})" 
+          style="background:var(--error);border:none;color:white;padding:6px 10px;border-radius:var(--radius-sm);"
+        >
+          X
+        </button>
+      </div>
+    `;
+  });
+
+  html += `<hr style="border-color:var(--border);margin:12px 0;">`;
+  html += `<h3>Total: £${total.toFixed(2)}</h3>`;
+
+  box.innerHTML = html;
+  cartCount.innerText = storeData.cart.length;
+}
+
+/* ===============================================================
+   REMOVE FROM CART
+   =============================================================== */
+
+function removeFromCart(id) {
+  storeData.cart = storeData.cart.filter(i => i.id !== id);
+  saveStoreData();
+  updateCartDisplay();
+  notify("Removed from cart");
+}
+
+/* ===============================================================
+   CART TOGGLE
+   =============================================================== */
+
+function toggleCart() {
+  const m = document.getElementById("cart-modal");
+  m.style.display = m.style.display === "flex" ? "none" : "flex";
+}
+
+/* ===============================================================
+   SEARCH BAR FILTERING
+   =============================================================== */
+
+document.getElementById("searchBox").addEventListener("keyup", function() {
+  let q = this.value.toLowerCase();
+
+  let filtered = storeData.products.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    p.description.toLowerCase().includes(q)
+  );
+
+  renderSearchResults(filtered);
+});
+
+function renderSearchResults(list) {
+  let html = `<div class="page-title">Search Results</div><div class="product-grid">`;
+
+  list.forEach(product => {
+    const isSale = product.salePrice < product.price;
+
+    html += `
+      <div class="product-card" onclick="openProduct(${product.id})">
+        <img src="${product.images[0]}">
+        <div class="info">
+          <h3>${product.name}</h3>
+          <p class="price-new">£${product.salePrice || product.price}</p>
+        </div>
+      </div>
+    `;
+  });
+
+  html += `</div>`;
+  document.getElementById("app").innerHTML = html;
+}
+
+/* Load product grid */
+loadHomePage();
+
+/* Update cart display */
+updateCartDisplay();
+
+</script>
+<script>
+console.log("Part 3/5 Loaded — Admin Panel");
+
+/* ===============================================================
+   ADMIN LOGIN
+   =============================================================== */
+
+function loadAdminLogin() {
+  document.getElementById("app").innerHTML = `
+    <div class="glass" style="max-width:420px;margin:auto;margin-top:40px;padding:30px;">
+      <h2 style="margin-bottom:20px;">Admin Login</h2>
+
+      <label>Username</label>
+      <input id="adminUser" class="input">
+
+      <label style="margin-top:15px;">Password</label>
+      <input id="adminPass" class="input" type="password">
+
+      <button class="btn" style="margin-top:20px;width:100%;" onclick="adminLogin()">Login</button>
+    </div>
+  `;
+}
+
+function adminLogin() {
+  const u = document.getElementById("adminUser").value;
+  const p = document.getElementById("adminPass").value;
+
+  if (u === "admin" && p === "admin123") {
+    notify("Admin logged in");
+    loadAdminPanel();
+  } else notify("Invalid login", "error");
+}
+
+/* ===============================================================
+   ADMIN PANEL BASE UI
+   =============================================================== */
+
+function loadAdminPanel() {
+  document.getElementById("app").innerHTML = `
+    <h1 class="page-title">Admin Dashboard</h1>
+
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;">
+      <button class="btn" onclick="adminTab('analytics')">Analytics</button>
+      <button class="btn" onclick="adminTab('products')">Products</button>
+      <button class="btn" onclick="adminTab('orders')">Orders</button>
+      <button class="btn" onclick="adminTab('messages')">Messages</button>
+      <button class="btn" onclick="adminTab('payment')">Payment Methods</button>
+      <button class="btn" onclick="adminTab('chatbot')">Chat Bot</button>
+      <button class="btn" onclick="adminTab('backup')">Backup & Restore</button>
+    </div>
+
+    <div id="admin-content" class="glass" style="padding:25px;"></div>
+  `;
+
+  adminTab("analytics");
+}
+
+function adminTab(tab) {
+  if (tab === "analytics") adminAnalytics();
+  if (tab === "products") adminProducts();
+  if (tab === "orders") adminOrders();
+  if (tab === "messages") adminMessages();
+  if (tab === "payment") adminPayment();
+  if (tab === "chatbot") adminChatbot();
+  if (tab === "backup") adminBackup();
+}
+
+/* ===============================================================
+   ANALYTICS
+   =============================================================== */
+
+function adminAnalytics() {
+  const a = storeData.analytics;
+
+  document.getElementById("admin-content").innerHTML = `
+    <h2>Analytics Overview</h2>
+    <div style="margin-top:20px;">
+      <p><b>Total Revenue:</b> £${a.revenue.toFixed(2)}</p>
+      <p><b>Total Orders:</b> ${a.totalOrders}</p>
+      <p><b>Total Items Sold:</b> ${a.totalItemsSold}</p>
+    </div>
+  `;
+}
+
+/* ===============================================================
+   PRODUCT MANAGER
+   =============================================================== */
+
+function adminProducts() {
+  let html = `
+    <h2>Products</h2>
+    <button class="btn" style="margin-top:10px;" onclick="adminAddProduct()">+ Add Product</button>
+    <div style="margin-top:20px;">
+  `;
+
+  storeData.products.forEach(p => {
+    html += `
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex;gap:15px;">
+          <img src="${p.images[0]}" style="width:80px;height:80px;border-radius:var(--radius-sm);object-fit:cover;">
+          <div style="flex:1;">
+            <b style="font-size:18px;">${p.name}</b>
+            <p style="color:var(--text2);font-size:14px;">£${p.salePrice || p.price}</p>
+            <p>${p.soldOut ? "<span style='color:var(--error)'>SOLD OUT</span>" : "Available"}</p>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <button class="btn" onclick="adminEditProduct(${p.id})">Edit</button>
+            <button class="btn" style="background:var(--error);" onclick="adminDeleteProduct(${p.id})">Delete</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  html += `</div>`;
+  document.getElementById("admin-content").innerHTML = html;
+}
+
+function adminAddProduct() {
+  adminEditProduct(null);
+}
+
+function adminEditProduct(id) {
+  let p = id ? storeData.products.find(x => x.id === id) : {
+    id: Date.now(),
+    name: "",
+    description: "",
+    price: 0,
+    salePrice: "",
+    images: [],
+    sizes: [],
+    options: [],
+    soldOut: false
+  };
+
+  let imgPreview = p.images.map(i => `<img src="${i}" style="width:80px;border-radius:var(--radius-sm);margin-right:8px;">`).join("");
+
+  document.getElementById("admin-content").innerHTML = `
+    <h2>${id ? "Edit" : "Add"} Product</h2>
+
+    <label>Name</label>
+    <input id="pName" class="input" value="${p.name}">
+
+    <label>Description</label>
+    <textarea id="pDesc" class="input" style="height:80px;">${p.description}</textarea>
+
+    <label>Price</label>
+    <input id="pPrice" class="input" type="number" value="${p.price}">
+
+    <label>Sale Price</label>
+    <input id="pSale" class="input" type="number" value="${p.salePrice}">
+
+    <label>Sizes (comma-separated)</label>
+    <input id="pSizes" class="input" value="${p.sizes.join(",")}">
+
+    <label>Options JSON</label>
+    <textarea id="pOptions" class="input" style="height:80px;">${JSON.stringify(p.options)}</textarea>
+
+    <label>Sold Out</label>
+    <input type="checkbox" id="pSold" ${p.soldOut ? "checked" : ""}>
+
+    <div style="margin-top:10px;">${imgPreview}</div>
+    <input id="pImg" type="file" accept="image/*" class="input" style="margin-top:15px;">
+
+    <button class="btn" style="margin-top:20px;" onclick="adminSaveProduct(${id})">Save</button>
+    <button class="btn" style="background:var(--error);margin-top:20px;" onclick="adminProducts()">Cancel</button>
+  `;
+
+  document.getElementById("pImg").onchange = evt => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      p.images.push(e.target.result);
+      adminSaveProduct(id, p, true);
+    };
+    reader.readAsDataURL(evt.target.files[0]);
+  };
+}
+
+function adminSaveProduct(id, cached = null, skipRefresh = false) {
+  let p = cached || storeData.products.find(x => x.id === id);
+
+  if (!p) {
+    p = { id: Date.now(), images: [], options: [], sizes: [] };
+    storeData.products.push(p);
+  }
+
+  p.name = document.getElementById("pName").value;
+  p.description = document.getElementById("pDesc").value;
+  p.price = parseFloat(document.getElementById("pPrice").value);
+  p.salePrice = parseFloat(document.getElementById("pSale").value);
+  p.sizes = document.getElementById("pSizes").value.split(",");
+  p.options = JSON.parse(document.getElementById("pOptions").value);
+  p.soldOut = document.getElementById("pSold").checked;
+
+  saveStoreData();
+
+  notify("Product saved");
+
+  if (!skipRefresh) adminProducts();
+}
+
+function adminDeleteProduct(id) {
+  storeData.products = storeData.products.filter(p => p.id !== id);
+  saveStoreData();
+  notify("Product removed");
+  adminProducts();
+}
+
+/* ===============================================================
+   ORDERS MANAGER
+   =============================================================== */
+
+function adminOrders() {
+  let html = `<h2>Orders</h2>`;
+
+  storeData.orders.forEach(o => {
+    html += `
+      <div class="card" style="margin-bottom:15px;">
+        <h3>Order #${o.id}</h3>
+        <p><b>Total:</b> £${o.total}</p>
+        <p><b>Status:</b> ${o.status}</p>
+
+        <button class="btn" onclick="adminMarkOrder(${o.id}, 'Completed')">Mark Completed</button>
+      </div>
+    `;
+  });
+
+  document.getElementById("admin-content").innerHTML = html;
+}
+
+function adminMarkOrder(id, status) {
+  let o = storeData.orders.find(x => x.id === id);
+  if (o) {
+    o.status = status;
+    saveStoreData();
+    notify("Order updated");
+    adminOrders();
+  }
+}
+
+/* ===============================================================
+   MESSAGES MANAGER
+   =============================================================== */
+
+function adminMessages() {
+  let html = `<h2>Messages</h2>`;
+
+  storeData.messages.forEach(m => {
+    html += `
+      <div class="card" style="margin-bottom:10px;">
+        <p><b>${m.name}</b> (${m.email})</p>
+        <p>${m.message}</p>
+      </div>
+    `;
+  });
+
+  document.getElementById("admin-content").innerHTML = html;
+}
+
+/* ===============================================================
+   PAYMENT METHODS (PayPal)
+   =============================================================== */
+
+function adminPayment() {
+  document.getElementById("admin-content").innerHTML = `
+    <h2>PayPal Settings</h2>
+    <label>PayPal Client ID</label>
+    <input id="paypalID" class="input" value="${storeData.paypalClientID}">
+    <button class="btn" style="margin-top:15px;" onclick="savePaypalID()">Save</button>
+  `;
+}
+
+function savePaypalID() {
+  storeData.paypalClientID = document.getElementById("paypalID").value;
+  saveStoreData();
+  notify("PayPal Client ID saved");
+}
+
+/* ===============================================================
+   CHATBOT MANAGER
+   =============================================================== */
+
+function adminChatbot() {
+  document.getElementById("admin-content").innerHTML = `
+    <h2>Chat Bot Responses</h2>
+    <textarea id="chatJSON" class="input" style="height:160px;">${JSON.stringify(storeData.chatbotResponses)}</textarea>
+    <button class="btn" style="margin-top:15px;" onclick="saveChatBot()">Save</button>
+  `;
+}
+
+function saveChatBot() {
+  try {
+    storeData.chatbotResponses = JSON.parse(document.getElementById("chatJSON").value);
+    saveStoreData();
+    notify("Chat bot responses saved");
+  } catch {
+    notify("Invalid JSON", "error");
+  }
+}
+
+/* ===============================================================
+   BACKUP & RESTORE
+   =============================================================== */
+
+function adminBackup() {
+  document.getElementById("admin-content").innerHTML = `
+    <h2>Backup & Restore</h2>
+
+    <button class="btn" onclick="downloadBackup()">Download Backup</button>
+
+    <div style="margin-top:20px;">
+      <input type="file" id="restoreFile" class="input">
+      <button class="btn" style="margin-top:10px;" onclick="restoreBackup()">Restore</button>
+    </div>
+  `;
+}
+
+function downloadBackup() {
+  const data = JSON.stringify(storeData, null, 2);
+  const blob = new Blob([data], { type:"application/json" });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "store-backup.json";
+  a.click();
+
+  notify("Backup downloaded");
+}
+
+function restoreBackup() {
+  let file = document.getElementById("restoreFile").files[0];
+  if (!file) return notify("No file selected", "error");
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      storeData = JSON.parse(e.target.result);
+      saveStoreData();
+      notify("Backup restored");
+    } catch {
+      notify("Invalid backup file", "error");
+    }
+  };
+  reader.readAsText(file);
+}
+
+</script>
+<script>
+console.log("Part 4/5 Loaded — Checkout + PayPal + Pages + Routing");
+
+/* ===============================================================
+   ROUTER SYSTEM (HOME, CONTACT, FAQ, ADMIN LOGIN, CHECKOUT)
+   =============================================================== */
+
+function navigate(page) {
+  console.log("Navigate →", page);
+
+  if (page === "home") loadHomePage();
+  if (page === "contact") loadContactPage();
+  if (page === "faq") loadFaqPage();
+  if (page === "admin-login") loadAdminLogin();
+  if (page === "checkout") loadCheckoutPage();
+
+  // Close cart on navigation
+  document.getElementById("cart-modal").style.display = "none";
+}
+
+/* ===============================================================
+   CONTACT PAGE
+   =============================================================== */
+
+function loadContactPage() {
+  document.getElementById("app").innerHTML = `
+    <h1 class="page-title">Contact Us</h1>
+
+    <div class="glass" style="max-width:600px;padding:30px;margin:auto;">
+
+      <label>Your Name</label>
+      <input id="cName" class="input">
+
+      <label style="margin-top:15px;">Email</label>
+      <input id="cEmail" class="input">
+
+      <label style="margin-top:15px;">Message</label>
+      <textarea id="cMsg" class="input" style="height:120px;"></textarea>
+
+      <button class="btn" style="margin-top:20px;width:100%;" onclick="submitContactForm()">Submit</button>
+    </div>
+  `;
+}
+
+function submitContactForm() {
+  let name = document.getElementById("cName").value.trim();
+  let email = document.getElementById("cEmail").value.trim();
+  let message = document.getElementById("cMsg").value.trim();
+
+  if (!name || !email || !message)
+    return notify("Please fill all fields", "error");
+
+  storeData.messages.push({
+    id: Date.now(),
+    name,
+    email,
+    message
+  });
+
+  saveStoreData();
+
+  notify("Message sent!");
+  loadContactPage();
+}
+
+/* ===============================================================
+   FAQ PAGE
+   =============================================================== */
+
+function loadFaqPage() {
+  document.getElementById("app").innerHTML = `
+    <h1 class="page-title">FAQ</h1>
+
+    <div class="glass" style="padding:20px;margin-bottom:20px;">
+      <h3>How long is shipping?</h3>
+      <p>Shipping typically takes 3–5 business days within the UK.</p>
+    </div>
+
+    <div class="glass" style="padding:20px;margin-bottom:20px;">
+      <h3>Can I return items?</h3>
+      <p>Yes. We offer a 30-day return policy on all products.</p>
+    </div>
+
+    <div class="glass" style="padding:20px;margin-bottom:20px;">
+      <h3>Do you ship internationally?</h3>
+      <p>Yes, worldwide shipping is available.</p>
+    </div>
+  `;
+}
+
+/* ===============================================================
+   CHECKOUT PAGE (PAYPAL)
+   =============================================================== */
+
+function loadCheckoutPage() {
+  const total = storeData.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  document.getElementById("app").innerHTML = `
+    <h1 class="page-title">Checkout</h1>
+
+    <div class="glass" style="max-width:600px;margin:auto;padding:30px;">
+      <h2>Total: £${total.toFixed(2)}</h2>
+
+      <p style="color:var(--text2);margin-top:10px;">
+        Complete your order using PayPal.
+      </p>
+
+      <div id="paypal-button-container" style="margin-top:25px;"></div>
+    </div>
+  `;
+
+  if (!storeData.paypalClientID) {
+    notify("No PayPal Client ID configured in the admin panel.", "error");
+    return;
+  }
+
+  injectPayPalSDK(storeData.paypalClientID);
+}
+
+/* ===============================================================
+   PAYPAL SDK LOADER
+   =============================================================== */
+
+function injectPayPalSDK(clientID) {
+  // Remove old PayPal scripts if exist
+  document.querySelectorAll("script[data-paypal]").forEach(e => e.remove());
+
+  const script = document.createElement("script");
+  script.src = `https://www.paypal.com/sdk/js?client-id=${clientID}&currency=GBP`;
+  script.dataset.paypal = "true";
+
+  script.onload = renderPayPalButtons;
+  script.onerror = () => notify("Failed to load PayPal SDK", "error");
+
+  document.body.appendChild(script);
+}
+
+/* ===============================================================
+   PAYPAL BUTTON RENDER
+   =============================================================== */
+
+function renderPayPalButtons() {
+  if (!window.paypal) {
+    notify("PayPal SDK failed to load", "error");
+    return;
+  }
+
+  const total = storeData.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  paypal.Buttons({
+    style: {
+      shape: "rect",
+      color: "gold",
+      layout: "vertical",
+      label: "paypal"
+    },
+
+    createOrder: function(data, actions) {
+      return actions.order.create({
+        purchase_units: [{
+          amount: { value: total.toFixed(2) }
+        }]
+      });
+    },
+
+    onApprove: function(data, actions) {
+      return actions.order.capture().then(function(details) {
+        notify("Payment Successful!");
+
+        finalizeOrder(details);
+      });
+    },
+
+    onError: function(err) {
+      console.error(err);
+      notify("Payment failed", "error");
+    }
+
+  }).render("#paypal-button-container");
+}
+
+/* ===============================================================
+   FINALIZE ORDER
+   =============================================================== */
+
+function finalizeOrder(paypalDetails) {
+  const total = storeData.cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+  // Create order object
+  const order = {
+    id: Date.now(),
+    items: [...storeData.cart],
+    total: total.toFixed(2),
+    buyer: paypalDetails.payer,
+    status: "Pending",
+    createdAt: new Date().toISOString()
+  };
+
+  storeData.orders.push(order);
+
+  // Update analytics
+  storeData.analytics.revenue += total;
+  storeData.analytics.totalOrders += 1;
+  storeData.analytics.totalItemsSold += storeData.cart.reduce((s, i) => s + i.qty, 0);
+
+  // Empty cart
+  storeData.cart = [];
+  saveStoreData();
+  updateCartDisplay();
+
+  loadOrderConfirmation();
+}
+
+/* ===============================================================
+   ORDER CONFIRMATION PAGE
+   =============================================================== */
+
+function loadOrderConfirmation() {
+  document.getElementById("app").innerHTML = `
+    <h1 class="page-title">Order Confirmed</h1>
+
+    <div class="glass" style="max-width:600px;margin:auto;padding:30px;text-align:center;">
+      <i class="fa fa-check-circle" style="font-size:60px;color:var(--accent);"></i>
+      <h2 style="margin-top:20px;">Thank you for your purchase!</h2>
+
+      <p style="color:var(--text2);margin-top:10px;">
+        Your order has been successfully processed. You will receive an email receipt shortly.
+      </p>
+    </div>
+  `;
+}
+</script>
+<script>
+console.log("Part 5/5 Loaded — Chatbot + Final Polish");
+
+/* ===============================================================
+   CHATBOT FLOATING WIDGET
+   =============================================================== */
+
+function initChatbot() {
+  if (document.getElementById("chatbot-container")) return;
+
+  const bot = document.createElement("div");
+  bot.id = "chatbot-container";
+  bot.style.position = "fixed";
+  bot.style.bottom = "30px";
+  bot.style.right = "30px";
+  bot.style.width = "320px";
+  bot.style.borderRadius = "var(--radius)";
+  bot.style.background = "var(--card)";
+  bot.style.border = "1px solid var(--border)";
+  bot.style.boxShadow = "0 0 20px rgba(0,0,0,0.6)";
+  bot.style.display = "none";
+  bot.style.zIndex = "999999";
+  bot.style.overflow = "hidden";
+  bot.style.animation = "fadeInUp 0.4s ease";
+
+  bot.innerHTML = `
+    <div style="padding:15px;background:var(--bg2);border-bottom:1px solid var(--border);font-weight:700;">
+      Support Chat
+    </div>
+
+    <div id="chatbot-messages" style="height:260px;overflow-y:auto;padding:15px;"></div>
+
+    <div style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;">
+      <input id="chatbot-input" class="input" placeholder="Type a message..." style="flex:1;">
+      <button class="btn" style="padding:10px 16px;" onclick="sendChatMessage()">Send</button>
+    </div>
+  `;
+
+  document.body.appendChild(bot);
+
+  // Floating button
+  const btn = document.createElement("div");
+  btn.id = "chatbot-btn";
+  btn.style.position = "fixed";
+  btn.style.bottom = "30px";
+  btn.style.right = "30px";
+  btn.style.width = "60px";
+  btn.style.height = "60px";
+  btn.style.borderRadius = "50%";
+  btn.style.background = "var(--accent)";
+  btn.style.display = "flex";
+  btn.style.alignItems = "center";
+  btn.style.justifyContent = "center";
+  btn.style.cursor = "pointer";
+  btn.style.boxShadow = "0 0 20px rgba(0,0,0,0.7)";
+  btn.style.zIndex = "999999";
+  btn.style.transition = "var(--transition)";
+  btn.innerHTML = `<i class="fa fa-comment" style="color:black;font-size:26px;"></i>`;
+
+  btn.onmouseenter = () => btn.style.transform = "scale(1.1)";
+  btn.onmouseleave = () => btn.style.transform = "scale(1)";
+
+  btn.onclick = () => {
+    bot.style.display = bot.style.display === "none" ? "block" : "none";
+  };
+
+  document.body.appendChild(btn);
+}
+
+/* ===============================================================
+   CHATBOT MESSAGE ENGINE
+   =============================================================== */
+
+function addBotMessage(text) {
+  const box = document.getElementById("chatbot-messages");
+  box.innerHTML += `
+    <div style="margin-bottom:12px;">
+      <div style="color:var(--accent);font-weight:700;">Bot:</div>
+      <div style="color:var(--text2);">${text}</div>
+    </div>
+  `;
+  box.scrollTop = box.scrollHeight;
+}
+
+function addUserMessage(text) {
+  const box = document.getElementById("chatbot-messages");
+  box.innerHTML += `
+    <div style="margin-bottom:12px;">
+      <div style="font-weight:700;">You:</div>
+      <div>${text}</div>
+    </div>
+  `;
+  box.scrollTop = box.scrollHeight;
+}
+
+function sendChatMessage() {
+  const input = document.getElementById("chatbot-input");
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  addUserMessage(msg);
+  input.value = "";
+
+  setTimeout(() => botRespond(msg), 500);
+}
+
+/* ===============================================================
+   BOT RESPONSE ENGINE
+   =============================================================== */
+
+function botRespond(msg) {
+  msg = msg.toLowerCase();
+
+  const trigger = storeData.chatbotResponses.find(r =>
+    msg.includes(r.trigger.toLowerCase())
+  );
+
+  if (trigger) return addBotMessage(trigger.response);
+
+  // Default fallback response
+  addBotMessage("I'm not sure how to respond to that, but I'm here to help!");
+}
+
+/* ===============================================================
+   FINAL ROUTING POLISH — SMOOTH PAGE FADE
+   =============================================================== */
+
+const app = document.getElementById("app");
+app.style.opacity = "1";
+app.style.transition = "opacity .25s ease";
+
+function fadeOut(callback) {
+  app.style.opacity = "0";
+  setTimeout(callback, 200);
+}
+
+function fadeIn() {
+  app.style.opacity = "1";
+}
+
+const originalNavigate = navigate;
+navigate = function(page) {
+  fadeOut(() => {
+    originalNavigate(page);
+    fadeIn();
+  });
+};
+
+/* ===============================================================
+   AUTOSAVE AND NOTIFY FINAL REFINEMENTS
+   =============================================================== */
+
+function notify(msg, type = "success") {
+  const box = document.createElement("div");
+
+  box.className = "notification";
+  box.style.borderLeftColor = type === "error" ? "var(--error)" : "var(--accent)";
+  box.innerText = msg;
+
+  document.getElementById("notification-container").appendChild(box);
+
+  setTimeout(() => {
+    box.style.opacity = "0";
+    box.style.transition = "opacity 0.4s";
+    setTimeout(() => box.remove(), 400);
+  }, 2500);
+}
+
+function showAutoSave() {
+  const el = document.getElementById("autosave-indicator");
+  el.style.display = "block";
+  setTimeout(() => el.style.display = "none", 1200);
+}
+
+/* ===============================================================
+   STARTUP INITIALIZATION
+   =============================================================== */
+
+window.onload = () => {
+  loadHomePage();
+  updateCartDisplay();
+  initChatbot();
+  
+  console.log("%cStore Fully Loaded — All 5 Parts Active", "color:#10b981;font-size:16px;font-weight:800;");
+};
+
+</script>
+
+</body>
+</html>
